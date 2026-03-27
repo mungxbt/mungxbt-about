@@ -32,7 +32,14 @@
   .nav-right { display: flex; align-items: center; gap: 1.5rem; }
   .nav-links { display: flex; gap: 1.5rem; list-style: none; }
   .nav-links a { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--text2); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--amber); }
+  .nav-links a.btn-home {
+    background: var(--amber); color: #0e0e0e;
+    padding: 6px 14px; border-radius: 6px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.03em; text-transform: none;
+    transition: opacity 0.2s;
+  }
+  .nav-links a.btn-home:hover { opacity: 0.85; color: #0e0e0e; }
   .theme-btn { width: 36px; height: 20px; background: var(--bg3); border: 1px solid var(--border2); border-radius: 10px; cursor: pointer; position: relative; transition: background 0.3s; }
   .theme-btn::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: var(--amber); border-radius: 50%; transition: transform 0.3s; }
   .light .theme-btn::after { transform: translateX(16px); }
@@ -132,7 +139,7 @@
   <a class="nav-logo" href="https://mungxbt.site">mungxbt<span>.</span>site</a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="https://mungxbt.site">← mungxbt.site</a></li>
+      <li><a href="https://mungxbt.site" class="btn-home">← Back to Home</a></li>
     </ul>
     <button class="theme-btn" id="themeBtn"></button>
   </div>
@@ -156,9 +163,9 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.198 2.433a2.242 2.242 0 00-1.022.215l-16.5 7.5a2.25 2.25 0 00.289 4.24l3.96 1.121 1.564 4.675a1.5 1.5 0 002.791.11l2.018-4.034 4.861 3.734a2.25 2.25 0 003.524-1.41l2.25-13.5a2.25 2.25 0 00-3.735-2.151z"/></svg>
           @mungxbt
         </a>
-        <div class="contact-item contact-item--link" onclick="navigator.clipboard.writeText('saputra.mung@gmail.com').then(()=>{this.querySelector('.copy-label').textContent='Copied!';setTimeout(()=>{this.querySelector('.copy-label').textContent='saputra.mung@gmail.com'},2000)})" style="cursor:pointer;">
+        <div class="contact-item contact-item--link" id="emailCopy" onclick="copyEmail()" style="cursor:pointer;">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span class="copy-label"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0a796b7a7f7e786b24677f646d4a6d676b636624696567">[email&#160;protected]</a></span>
+          <span id="emailLabel">saputra.mung@gmail.com</span>
         </div>
         <div class="contact-item">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -320,7 +327,6 @@
 </footer>
 
 <script>
-  // Apply saved theme immediately
   if (localStorage.getItem('theme') === 'light') {
     document.body.classList.add('light');
   }
@@ -329,6 +335,15 @@
     document.body.classList.toggle('light');
     localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
   });
+
+  function copyEmail() {
+    const email = 'saputra.mung@gmail.com';
+    navigator.clipboard.writeText(email).then(() => {
+      const label = document.getElementById('emailLabel');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = email; }, 2000);
+    });
+  }
 </script>
 </body>
 </html>
