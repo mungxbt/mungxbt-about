@@ -139,7 +139,7 @@
   <a class="nav-logo" href="https://mungxbt.site">mungxbt<span>.</span>site</a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="https://mungxbt.site" class="btn-home">← Back to Home</a></li>
+      <li><a href="#" onclick="goHome(); return false;" class="btn-home">← Back to Home</a></li>
     </ul>
     <button class="theme-btn" id="themeBtn"></button>
   </div>
@@ -336,7 +336,10 @@
     localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
   });
 
-  function copyEmail() {
+  function goHome() {
+    const theme = localStorage.getItem('theme') || 'dark';
+    window.location.href = 'https://mungxbt.site?theme=' + theme;
+  }
     const email = 'saputra.mung@gmail.com';
     navigator.clipboard.writeText(email).then(() => {
       const label = document.getElementById('emailLabel');
