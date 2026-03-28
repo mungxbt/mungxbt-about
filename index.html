@@ -140,7 +140,7 @@
   <a class="nav-logo" href="https://mungxbt.site">mungxbt<span>.</span>site</a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="#" onclick="goHome(); return false;" class="btn-home">← Back to Home</a></li>
+      <li><a href="https://mungxbt.site" class="btn-home">← Back to Home</a></li>
     </ul>
     <button class="theme-btn" id="themeBtn"></button>
   </div>
@@ -169,7 +169,7 @@
         </a>
         <div class="contact-item contact-item--link" onclick="copyEmail()" style="cursor:pointer;">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span id="emailLabel"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d1e0c1d18191f0c430018030a2d0a000c0401430e0200">[email&#160;protected]</a></span>
+          <span id="emailLabel">saputra.mung@gmail.com</span>
         </div>
         <div class="contact-item">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -330,7 +330,7 @@
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   if (localStorage.getItem('theme') === 'light') {
     document.body.classList.add('light');
   }
@@ -347,4 +347,10 @@
 
   function copyEmail() {
     const email = 'saputra.mung@gmail.com';
-    navigator.cl
+    navigator.clipboard.writeText(email).then(() => {
+      const label = document.getElementById('emailLabel');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = email; }, 2000);
+    });
+  }
+</script>
