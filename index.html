@@ -893,7 +893,171 @@
   }
 
 </style>
-</head>
+<link id="favicon" rel="icon" href="data:,">
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const favicon = document.getElementById("favicon");
+
+  const frames = [
+    { text: "ᮙ", rotate: -8, scale: 1.0 },
+    { text: "ᮥ", rotate: 0, scale: 1.08 },
+    { text: "ᮀ", rotate: 8, scale: 1.0 },
+    { text: "ᮙᮥᮀ", rotate: 0, scale: 1.12 },
+  ];
+
+  function createFavicon(text, rotate = 0, scale = 1) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, 64, 64);
+
+    ctx.translate(32, 32);
+    ctx.rotate((rotate * Math.PI) / 180);
+    ctx.scale(scale, scale);
+
+    ctx.font = "42px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const isDark =
+      document.documentElement.dataset.theme === "dark";
+
+    ctx.fillStyle = isDark ? "#fff" : "#111";
+
+    ctx.fillText(text, 0, 0);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  let i = 0;
+
+  setInterval(() => {
+    const frame = frames[i];
+
+    favicon.href = createFavicon(
+      frame.text,
+      frame.rotate,
+      frame.scale
+    );
+
+    i = (i + 1) % frames.length;
+  }, 350);
+});
+</script>
+<link id="favicon" rel="icon" href="data:,">
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const favicon = document.getElementById("favicon");
+
+  const frames = [
+    { text: "ᮙ", rotate: -8, scale: 1.0 },
+    { text: "ᮥ", rotate: 0, scale: 1.08 },
+    { text: "ᮀ", rotate: 8, scale: 1.0 },
+    { text: "ᮙᮥᮀ", rotate: 0, scale: 1.12 },
+  ];
+
+  function createFavicon(text, rotate = 0, scale = 1) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, 64, 64);
+
+    ctx.translate(32, 32);
+    ctx.rotate((rotate * Math.PI) / 180);
+    ctx.scale(scale, scale);
+
+    ctx.font = "42px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const isDark =
+      document.documentElement.dataset.theme === "dark";
+
+    ctx.fillStyle = isDark ? "#fff" : "#111";
+
+    ctx.fillText(text, 0, 0);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  let i = 0;
+
+  setInterval(() => {
+    const frame = frames[i];
+
+    favicon.href = createFavicon(
+      frame.text,
+      frame.rotate,
+      frame.scale
+    );
+
+    i = (i + 1) % frames.length;
+  }, 350);
+});
+</script>
+<link id="favicon" rel="icon" href="data:,">
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const favicon = document.getElementById("favicon");
+
+  const frames = [
+    { text: "ᮙ", rotate: -8, scale: 1.0 },
+    { text: "ᮥ", rotate: 0, scale: 1.08 },
+    { text: "ᮀ", rotate: 8, scale: 1.0 },
+    { text: "ᮙᮥᮀ", rotate: 0, scale: 1.12 },
+  ];
+
+  function createFavicon(text, rotate = 0, scale = 1) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 64;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, 64, 64);
+
+    ctx.translate(32, 32);
+    ctx.rotate((rotate * Math.PI) / 180);
+    ctx.scale(scale, scale);
+
+    ctx.font = "42px serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const isDark =
+      document.documentElement.dataset.theme === "dark";
+
+    ctx.fillStyle = isDark ? "#fff" : "#111";
+
+    ctx.fillText(text, 0, 0);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  let i = 0;
+
+  setInterval(() => {
+    const frame = frames[i];
+
+    favicon.href = createFavicon(
+      frame.text,
+      frame.rotate,
+      frame.scale
+    );
+
+    i = (i + 1) % frames.length;
+  }, 350);
+});
+</script></head>
 <body>
 
 <!-- NAV -->
@@ -934,7 +1098,7 @@
     <div class="hero-text">
     <h1 class="hero-name fade-up">Angga Saputra</h1>
     <p class="hero-title-line fade-up" data-i18n="hero_role">IT Support &amp; Network Infrastructure</p>
-    <p class="hero-desc fade-up" data-i18n="hero_desc">5+ tahun pengalaman di IT Helpdesk, Network &amp; Infrastructure — dari konfigurasi Mikrotik, mengelola ratusan perangkat, hingga memastikan VPN antar kantor tetap stabil meski IP publik berubah-ubah.</p>
+    <p class="hero-desc fade-up" data-i18n="hero_desc">5+ tahun experience di IT Helpdesk, Network &amp; Infrastructure — dari konfigurasi Mikrotik, mengelola ratusan perangkat, hingga memastikan VPN antar kantor tetap stabil meski IP publik berubah-ubah.</p>
     <div class="hero-actions fade-up">
       <a href="#experience" class="btn-primary" data-i18n="hero_cta1">Lihat Pengalaman</a>
       <a href="#contact" class="btn-ghost" data-i18n="hero_cta2">Hubungi saya</a>
@@ -950,7 +1114,7 @@
       </div>
       <div>
         <div class="stat-num">3</div>
-        <div class="stat-label" data-i18n="stat3">Gedung kantor yang saling terhubung</div>
+        <div class="stat-label" data-i18n="stat3">Gedung kantor</div>
       </div>
       <div>
         <div class="stat-num">2</div>
@@ -990,7 +1154,7 @@
     <div class="about-grid">
       <div class="fade-up">
         <p class="section-eyebrow" data-i18n="about_label">Tentang</p>
-        <h2 class="section-title" data-i18n="about_title">Membangun <em>jaringan</em> yang berfungsi dengan baik</h2>
+        <h2 class="section-title" data-i18n="about_title">Membangun <em>jaringan</em> yang nggak bikin pusing</h2>
         <ul class="cert-list">
           <li class="cert-item">
             <div class="cert-icon">🎓</div>
@@ -1157,7 +1321,7 @@
           <span class="contact-link-icon">📱</span>
           +62 896-1445-6776
         </a>
-        <a href="https://t.me/mungxbt" class="contact-link" target="_blank">
+        <a href="https://t.me/btfd_alertbot" class="contact-link" target="_blank">
           <span class="contact-link-icon">✈</span>
           Telegram
         </a>
