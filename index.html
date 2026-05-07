@@ -54,7 +54,7 @@
     --contact-text: #f5f5f7;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: auto; }
 
   body {
     font-family: var(--font);
@@ -182,6 +182,10 @@
 
   /* ====== SECTIONS ====== */
   section { width: 100%; }
+  /* Offset for fixed nav on all anchor targets */
+  section[id], div[id] {
+    scroll-margin-top: 68px;
+  }
 
   .container {
     width: 100%;
@@ -301,6 +305,95 @@
 
   .btn-ghost:hover { opacity: 0.7; }
   .btn-ghost::after { content: ' →'; }
+
+  /* ── CV Hero Button ── */
+  .btn-cv-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    padding: 0.65rem 1rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-cv-hero:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--bg);
+    transform: translateY(-1px);
+  }
+  .btn-cv-hero svg { opacity: 0.7; transition: opacity 0.2s; }
+  .btn-cv-hero:hover svg { opacity: 1; }
+
+  /* ── CV Banner ── */
+  .cv-banner {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.5rem 0;
+  }
+  .cv-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .cv-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .cv-banner-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .cv-banner-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  .cv-banner-sub {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin-top: 0.1rem;
+    letter-spacing: -0.01em;
+  }
+  .cv-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 0.825rem;
+    font-weight: 500;
+    padding: 0.6rem 1.25rem;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cv-banner-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
 
   .hero-stats {
     display: grid;
@@ -449,7 +542,7 @@
   .cert-meta { font-size: 0.75rem; color: var(--text-tertiary); margin-top: 0.1rem; }
 
   /* ====== EXPERIENCE ====== */
-  #experience { padding: 7rem 0; background: var(--bg-secondary); }
+  #experience { padding: 4rem 0 7rem; background: var(--bg-secondary); scroll-margin-top: 68px; }
 
   .exp-header {
     margin-bottom: 3.5rem;
@@ -892,7 +985,98 @@
     .hero-stats { grid-template-columns: repeat(2, auto); justify-content: center; }
   }
 
+  /* ====== SCROLL PROGRESS ====== */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* ====== CUSTOM CURSOR ====== */
+  #cursor-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s, height 0.25s, opacity 0.25s;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1.5px solid rgba(0,113,227,0.35);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+  }
+  [data-theme="dark"] #cursor-ring { border-color: rgba(41,151,255,0.4); }
+  body.cursor-hover #cursor-dot { width: 14px; height: 14px; }
+  body.cursor-hover #cursor-ring { width: 48px; height: 48px; border-color: rgba(0,113,227,0.55); }
+  @media (hover: none) { #cursor-dot, #cursor-ring { display: none; } }
+
+  /* ====== PARALLAX HERO ====== */
+  .hero-parallax-layer { will-change: transform; }
+
+  /* ====== SECTION REVEAL ====== */
+  .reveal-slide {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  .reveal-slide.visible { opacity: 1; transform: translateY(0); }
+
+  /* ====== STAT COUNTER ====== */
+  .stat-num[data-count] { display: inline-block; }
+
+  /* ====== NAV ACTIVE ====== */
+  .nav-center a.nav-active { color: var(--text-primary) !important; }
+
+  /* ====== SKILL CARD HOVER DEPTH ====== */
+  .skill-card {
+    transform-style: preserve-3d;
+    transition: background 0.2s, transform 0.3s cubic-bezier(.25,.46,.45,.94), box-shadow 0.3s;
+  }
+  [data-theme="dark"] .skill-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .skill-card:hover { box-shadow: 0 8px 32px rgba(0,113,227,0.08); }
+
+  /* ====== PROJECT CARD HOVER ====== */
+  .project-card {
+    transform-style: preserve-3d;
+    transition: border-color 0.25s, transform 0.3s cubic-bezier(.25,.46,.45,.94), box-shadow 0.3s;
+  }
+
+  /* ====== EXP ITEM REVEAL LINE ====== */
+  .exp-item {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  /* ====== CONTACT SECTION PARALLAX ====== */
+  #contact { overflow: hidden; position: relative; }
+  .contact-bg-orb {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(41,151,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    top: -100px; right: -100px;
+  }
+
+  /* ====== SMOOTH SCROLL OVERRIDE ====== */
+
 </style>
+
+<!-- ====== ENHANCEMENT LIBS ====== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
 <link id="favicon" rel="icon" href="data:,">
 
 <script>
@@ -1060,7 +1244,12 @@ document.addEventListener("DOMContentLoaded", () => {
 </script></head>
 <body>
 
-<!-- NAV -->
+<!-- Progress bar & cursor -->
+<div id="scroll-progress"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV (outside scroll container so fixed positioning works) -->
 <nav>
   <a href="#hero" class="nav-logo">Angga Saputra</a>
   <ul class="nav-center">
@@ -1078,6 +1267,8 @@ document.addEventListener("DOMContentLoaded", () => {
     <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" title="Toggle theme">🌙</button>
   </div>
 </nav>
+
+<div id="scroll-container" data-scroll-container>
 
 <!-- HERO -->
 <section id="hero">
@@ -1101,6 +1292,10 @@ document.addEventListener("DOMContentLoaded", () => {
     <p class="hero-desc fade-up" data-i18n="hero_desc">5+ tahun experience di IT Helpdesk, Network &amp; Infrastructure — dari konfigurasi Mikrotik, mengelola ratusan perangkat, hingga memastikan VPN antar kantor tetap stabil meski IP publik berubah-ubah.</p>
     <div class="hero-actions fade-up">
       <a href="#experience" class="btn-primary" data-i18n="hero_cta1">Lihat Pengalaman</a>
+      <a href="Angga_Saputra_CV_2026.pdf" download class="btn-cv-hero">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
       <a href="#contact" class="btn-ghost" data-i18n="hero_cta2">Hubungi saya</a>
     </div>
     <div class="hero-stats fade-up">
@@ -1224,6 +1419,27 @@ document.addEventListener("DOMContentLoaded", () => {
   </div>
 </section>
 
+<!-- CV DOWNLOAD BANNER -->
+<div class="cv-banner fade-up">
+  <div class="container">
+    <div class="cv-banner-inner">
+      <div class="cv-banner-left">
+        <div class="cv-banner-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div>
+          <div class="cv-banner-title">Angga_Saputra_CV_2026.pdf</div>
+          <div class="cv-banner-sub">Network &amp; Infrastructure · IT Support · Updated 2026</div>
+        </div>
+      </div>
+      <a href="Angga_Saputra_CV_2026.pdf" download class="cv-banner-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+    </div>
+  </div>
+</div>
+
 <!-- SKILLS -->
 <section id="skills">
   <div class="container">
@@ -1309,6 +1525,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- CONTACT -->
 <section id="contact">
+  <div class="contact-bg-orb"></div>
   <div class="container">
     <div class="contact-inner">
       <h2 class="contact-heading fade-up" data-i18n="contact_heading">Mari <em>terhubung</em></h2>
@@ -1334,6 +1551,8 @@ document.addEventListener("DOMContentLoaded", () => {
   <p>© 2025 Angga Saputra</p>
   <p>Serpong, Tangerang Selatan, Indonesia</p>
 </footer>
+
+</div><!-- /#scroll-container -->
 
 <script>
 // ===== I18N =====
@@ -1490,6 +1709,288 @@ if (photoRing) {
   });
 }
 
+</script>
+
+<script>
+// ===== ENHANCED INTERACTIONS =====
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ── Custom Cursor ──
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top = my + 'px';
+    });
+    (function animRing() {
+      rx += (mx - rx) * 0.13;
+      ry += (my - ry) * 0.13;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+    document.querySelectorAll('a, button, .skill-card, .project-card, .cert-item').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+  }
+
+  // ── Scroll Progress Bar ──
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+    progressBar.style.width = (scrolled * 100) + '%';
+  }, { passive: true });
+
+  // ── Nav smooth scroll — native window.scrollTo (no Locomotive, avoids fixed-nav conflicts) ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const navH = (document.querySelector('nav') || {}).offsetHeight || 52;
+      // #experience sits just below CV banner — needs a bit more room
+      const extra = 16;
+      const top = target.getBoundingClientRect().top + window.scrollY - navH - extra;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  const scroller = window;
+
+  // ── GSAP Hero entrance ──
+  const heroFades = document.querySelectorAll('#hero .fade-up');
+  gsap.set(heroFades, { opacity: 0, y: 30 });
+  gsap.to(heroFades, {
+    opacity: 1, y: 0,
+    duration: 0.8,
+    ease: 'power3.out',
+    stagger: 0.12,
+    delay: 0.2,
+    onComplete: () => heroFades.forEach(el => el.classList.add('visible'))
+  });
+
+  // ── GSAP ScrollTrigger section reveals ──
+
+  // Section headings — slide from left
+  document.querySelectorAll('.section-eyebrow, .section-title').forEach(el => {
+    if (el.closest('#hero')) return;
+    gsap.set(el, { opacity: 0, x: -24 });
+    ScrollTrigger.create({
+      trigger: el, scroller,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => gsap.to(el, { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' })
+    });
+  });
+
+  // Stagger cards — skills, projects, certs
+  ['#skills .skill-card', '#projects .project-card', '.cert-list .cert-item'].forEach(sel => {
+    const els = document.querySelectorAll(sel);
+    if (!els.length) return;
+    gsap.set(els, { opacity: 0, y: 40 });
+    ScrollTrigger.create({
+      trigger: els[0].closest('section') || els[0].parentElement,
+      scroller, start: 'top 88%',
+      once: true,
+      onEnter: () => gsap.to(els, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.08,
+        onComplete: () => els.forEach(el => el.classList.add('visible')) })
+    });
+  });
+
+  // Experience items
+  document.querySelectorAll('.exp-item').forEach((el, i) => {
+    gsap.set(el, { opacity: 0, y: 30 });
+    ScrollTrigger.create({
+      trigger: el, scroller, start: 'top 90%',
+      once: true,
+      onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out', delay: i * 0.08 })
+    });
+  });
+
+  // About text paragraphs
+  document.querySelectorAll('.about-text').forEach((el, i) => {
+    gsap.set(el, { opacity: 0, y: 20 });
+    ScrollTrigger.create({
+      trigger: el, scroller, start: 'top 92%',
+      once: true,
+      onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: i * 0.1 })
+    });
+  });
+
+  // Contact heading — make sure it's always visible, only animate on scroll
+  const contactH = document.querySelector('.contact-heading');
+  if (contactH) {
+    gsap.set(contactH, { opacity: 0, y: 30 });
+    ScrollTrigger.create({
+      trigger: contactH,
+      scroller,
+      start: 'top 95%',
+      once: true,
+      onEnter: () => gsap.to(contactH, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+    });
+  }
+
+  // Contact links stagger
+  const contactLinks = document.querySelectorAll('.contact-link');
+  if (contactLinks.length) {
+    gsap.set(contactLinks, { opacity: 0, x: 20 });
+    ScrollTrigger.create({
+      trigger: contactLinks[0].closest('.contact-links') || contactLinks[0].parentElement,
+      scroller,
+      start: 'top 95%',
+      once: true,
+      onEnter: () => gsap.to(contactLinks, { opacity: 1, x: 0, duration: 0.55, ease: 'power2.out', stagger: 0.1 })
+    });
+  }
+
+  // ── Parallax on hero photo wrap ──
+  gsap.to('.hero-photo-wrap', {
+    yPercent: -15,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero',
+      scroller,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  // Parallax on hero text — opposite direction, subtler
+  gsap.to('.hero-text', {
+    yPercent: 8,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero',
+      scroller,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+
+  // Parallax: hero aura orb
+  gsap.to('.hero-photo-aura', {
+    yPercent: -30,
+    xPercent: 10,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero', scroller,
+      start: 'top top', end: 'bottom top',
+      scrub: 1.5
+    }
+  });
+
+  // ── Stat counter animation ──
+  const statNums = document.querySelectorAll('.stat-num');
+  statNums.forEach(el => {
+    const raw = el.textContent.trim();
+    const hasPlus = raw.includes('+');
+    const num = parseInt(raw);
+    if (isNaN(num)) return;
+    el.setAttribute('data-count', num);
+    el.textContent = '0' + (hasPlus ? '+' : '');
+
+    ScrollTrigger.create({
+      trigger: el, scroller,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: num, duration: 1.4, ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = Math.round(obj.val) + (hasPlus ? '+' : '');
+          }
+        });
+      }
+    });
+  });
+
+  // ── Marquee pause on hover ──
+  const track = document.querySelector('.marquee-track');
+  if (track) {
+    track.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+    track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+  }
+
+  // ── Magnetic CTA buttons ──
+  document.querySelectorAll('.btn-primary, .nav-cta, .cv-banner-btn').forEach(btn => {
+    btn.addEventListener('mousemove', function(e) {
+      const r = this.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      gsap.to(this, { x: x * 0.22, y: y * 0.22, duration: 0.3, ease: 'power1.out' });
+    });
+    btn.addEventListener('mouseleave', function() {
+      gsap.to(this, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    });
+  });
+
+  // ── 3D tilt on skill cards ──
+  document.querySelectorAll('.skill-card').forEach(card => {
+    card.addEventListener('mousemove', function(e) {
+      const r = this.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(this, {
+        rotationY: x * 10, rotationX: -y * 10,
+        duration: 0.4, ease: 'power1.out',
+        transformPerspective: 600
+      });
+    });
+    card.addEventListener('mouseleave', function() {
+      gsap.to(this, { rotationY: 0, rotationX: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    });
+  });
+
+  // ── Active nav link on scroll ──
+  const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'contact'];
+  const navLinks = document.querySelectorAll('.nav-center a[href^="#"]');
+
+  function setActiveNav(id) {
+    navLinks.forEach(a => {
+      a.classList.toggle('nav-active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    ScrollTrigger.create({
+      trigger: el, scroller,
+      start: 'top 55%', end: 'bottom 55%',
+      onEnter: () => setActiveNav(id),
+      onEnterBack: () => setActiveNav(id),
+    });
+  });
+
+  // ── Keep existing fade-up IntersectionObserver as fallback ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up:not(#hero .fade-up)').forEach(el => observer.observe(el));
+
+  // Stagger siblings (original)
+  document.querySelectorAll('.skills-grid, .projects-grid, .exp-list, .cert-list').forEach(grid => {
+    grid.querySelectorAll('.fade-up').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 60}ms`;
+    });
+  });
+
+});
 </script>
 </body>
 </html>
