@@ -428,6 +428,7 @@
     border-bottom: 1px solid var(--border-light);
     padding: 1rem 0;
     background: var(--bg-secondary);
+    margin-top: 1.5rem;
   }
 
   .marquee-track {
@@ -1006,6 +1007,7 @@
     z-index: 9998;
     transform: translate(-50%, -50%);
     transition: width 0.25s, height 0.25s, opacity 0.25s;
+    display: none; /* hidden by default, shown only via JS on hover devices */
   }
   #cursor-ring {
     position: fixed;
@@ -1015,11 +1017,11 @@
     pointer-events: none;
     z-index: 9997;
     transform: translate(-50%, -50%);
+    display: none; /* hidden by default, shown only via JS on hover devices */
   }
   [data-theme="dark"] #cursor-ring { border-color: rgba(41,151,255,0.4); }
   body.cursor-hover #cursor-dot { width: 14px; height: 14px; }
   body.cursor-hover #cursor-ring { width: 48px; height: 48px; border-color: rgba(0,113,227,0.55); }
-  @media (hover: none) { #cursor-dot, #cursor-ring { display: none; } }
 
   /* ====== PARALLAX HERO ====== */
   .hero-parallax-layer { will-change: transform; }
@@ -1719,7 +1721,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const dot = document.getElementById('cursor-dot');
   const ring = document.getElementById('cursor-ring');
   let mx = 0, my = 0, rx = 0, ry = 0;
-  if (window.matchMedia('(hover: hover)').matches) {
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    // Only show on real mouse devices
+    dot.style.display = 'block';
+    ring.style.display = 'block';
     document.addEventListener('mousemove', e => {
       mx = e.clientX; my = e.clientY;
       dot.style.left = mx + 'px';
