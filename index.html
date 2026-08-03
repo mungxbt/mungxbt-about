@@ -548,6 +548,9 @@
   /* ====== EXPERIENCE ====== */
   #experience { padding: 4rem 0 7rem; background: var(--bg-secondary); scroll-margin-top: 68px; }
 
+  /* ====== EDUCATION ====== */
+  #education { padding: 4rem 0 5rem; background: var(--bg); scroll-margin-top: 68px; }
+
   .exp-header {
     margin-bottom: 3.5rem;
   }
@@ -1263,6 +1266,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <ul class="nav-center">
     <li><a href="#about" data-i18n="nav_about">Tentang</a></li>
     <li><a href="#experience" data-i18n="nav_exp">Pengalaman</a></li>
+    <li><a href="#education" data-i18n="nav_edu">Pendidikan</a></li>
     <li><a href="#skills" data-i18n="nav_skills">Keahlian</a></li>
     <li><a href="#projects" data-i18n="nav_projects">Proyek</a></li>
     <li><a href="#contact" class="nav-cta" data-i18n="nav_contact">Kontak</a></li>
@@ -1423,6 +1427,29 @@ document.addEventListener("DOMContentLoaded", () => {
             <li data-i18n="exp2_b1">Instalasi dan pemeliharaan sistem komputer, software, dan jaringan untuk kebutuhan operasional rumah sakit.</li>
             <li data-i18n="exp2_b2">Menangani server, maintenance jaringan rutin, dan dukungan teknis untuk staf medis dan admin.</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="exp-header fade-up">
+      <p class="section-eyebrow" data-i18n="edu_label">Pendidikan</p>
+      <h2 class="section-title" data-i18n="edu_title">Latar Belakang <em>Pendidikan</em></h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item fade-up">
+        <div class="exp-left">
+          <div class="exp-period" data-i18n="edu1_period">Lulus 2017</div>
+          <div class="exp-company">SMK Muhammadiyah 2 Kuningan</div>
+        </div>
+        <div class="exp-right">
+          <h3 class="exp-role" data-i18n="edu1_role">Teknik Komputer dan Jaringan (TKJ)</h3>
         </div>
       </div>
     </div>
@@ -1603,6 +1630,7 @@ const translations = {
   id: {
     nav_about: "Tentang",
     nav_exp: "Pengalaman",
+    nav_edu: "Pendidikan",
     nav_skills: "Keahlian",
     nav_projects: "Proyek",
     nav_contact: "Kontak",
@@ -1635,6 +1663,10 @@ const translations = {
     exp2_role: "IT Support",
     exp2_b1: "Instalasi dan pemeliharaan sistem komputer, software, dan jaringan untuk kebutuhan operasional rumah sakit.",
     exp2_b2: "Menangani server, maintenance jaringan rutin, dan dukungan teknis untuk staf medis dan admin.",
+    edu_label: "Pendidikan",
+    edu_title: "Latar Belakang <em>Pendidikan</em>",
+    edu1_period: "Lulus 2017",
+    edu1_role: "Teknik Komputer dan Jaringan (TKJ)",
     skills_label: "Keahlian",
     skills_title: "Yang Bisa <em>Dilakukan</em>",
     skill_cat1: "Jaringan",
@@ -1656,6 +1688,7 @@ const translations = {
   en: {
     nav_about: "About",
     nav_exp: "Experience",
+    nav_edu: "Education",
     nav_skills: "Skills",
     nav_projects: "Projects",
     nav_contact: "Get in Touch",
@@ -1688,6 +1721,10 @@ const translations = {
     exp2_role: "IT Support",
     exp2_b1: "Installed, evaluated, and continuously improved computer systems, software, and network infrastructure for hospital operations.",
     exp2_b2: "Responsible for server management, routine network maintenance, and technical support for clinical and administrative staff.",
+    edu_label: "Education",
+    edu_title: "Educational <em>Background</em>",
+    edu1_period: "Graduated 2017",
+    edu1_role: "Computer Network Engineering (TKJ)",
     skills_label: "Skills",
     skills_title: "Technical <em>Toolkit</em>",
     skill_cat1: "Network",
@@ -2024,7 +2061,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ── Active nav link on scroll ──
-  const sections = ['hero', 'about', 'experience', 'skills', 'projects', 'contact'];
+  const sections = ['hero', 'about', 'experience', 'education', 'skills', 'projects', 'contact'];
   const navLinks = document.querySelectorAll('.nav-center a[href^="#"]');
 
   function setActiveNav(id) {
