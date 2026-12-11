@@ -135,14 +135,17 @@ export function App() {
     window.scrollTo({ top, behavior: "smooth" });
   };
 
-  const triggerCvDownload = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 420));
+  const downloadCvFile = () => {
     const link = document.createElement("a");
     link.href = "/Angga_Saputra_CV_2026.pdf";
     link.download = "Angga_Saputra_CV_2026.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const prepareCvSweep = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1450));
   };
 
   const visibleSkillCategories =
@@ -374,7 +377,7 @@ export function App() {
               <div
                 key={`hero-actions-${dark}`}
                 style={enterDelay(360)}
-                className="animate-hero-enter mt-8 flex flex-wrap items-center justify-center gap-3.5 md:justify-start"
+                className="animate-hero-enter mt-8 flex flex-wrap items-center justify-center gap-5 sm:gap-6 md:justify-start"
               >
                 <GlassButton
                   size="lg"
@@ -385,47 +388,50 @@ export function App() {
                   {t.hero.ctaExp}
                 </GlassButton>
 
-                <GlassActionButton
-                  size="lg"
-                  material="tinted"
-                  className="bg-neutral-900 text-white dark:bg-sky-500 dark:text-neutral-950"
-                  pendingLabel={t.hero.ctaCvPending}
-                  successLabel={t.hero.ctaCvDone}
-                  resetAfter={4000}
-                  onAction={triggerCvDownload}
-                >
-                  {t.hero.ctaCv}
-                </GlassActionButton>
-
                 <GlassButton
                   size="lg"
                   onClick={() => scrollToSection("contact")}
                 >
                   {t.hero.ctaContact}
                 </GlassButton>
+
+                <GlassActionButton
+                  size="lg"
+                  material="tinted"
+                  className="bg-neutral-900 text-white dark:bg-sky-500 dark:text-neutral-950"
+                  pendingLabel={t.hero.ctaCvPending}
+                  successLabel={t.hero.ctaCvDone}
+                  resetAfter={4500}
+                  sweep={{
+                    from: "center",
+                    colors: null,
+                    change: () => {
+                      window.setTimeout(downloadCvFile, 1150);
+                    },
+                  }}
+                  onAction={prepareCvSweep}
+                >
+                  {t.hero.ctaCv}
+                </GlassActionButton>
               </div>
 
               <div
                 style={enterDelay(450)}
-                className="animate-hero-enter relative mt-8 overflow-hidden rounded-2xl p-[1px] lg:mt-9"
+                className="animate-hero-enter mt-8 lg:mt-9"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background: dark
-                      ? "linear-gradient(125deg, rgba(14,165,233,0.34), rgba(99,102,241,0.26) 50%, rgba(16,185,129,0.24))"
-                      : "linear-gradient(125deg, rgba(14,165,233,0.30), rgba(99,102,241,0.22) 50%, rgba(16,185,129,0.22))",
-                  }}
-                />
-                <GlassCard key={`stats-card-${dark}`} className="rounded-2xl p-5 sm:p-6">
+                <GlassCard
+                  key={`stats-card-${dark}`}
+                  tint={dark ? 0.42 : 0.52}
+                  blur={2.5}
+                  className="rounded-3xl p-5 sm:p-6"
+                >
                   <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
                     {t.hero.stats.map((stat) => (
                       <div key={stat.label}>
                         <div className="text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
                           {stat.num}
                         </div>
-                        <div className="mt-1 text-xs text-neutral-700 dark:text-neutral-300">
+                        <div className="mt-1 text-xs font-medium text-neutral-800 dark:text-neutral-200">
                           {stat.label}
                         </div>
                       </div>
@@ -613,7 +619,7 @@ export function App() {
                   : "linear-gradient(120deg, rgba(14,165,233,0.42), rgba(99,102,241,0.30) 50%, rgba(16,185,129,0.28))",
               }}
             />
-            <GlassCard key={`cv-card-${dark}`} className="rounded-3xl p-6 sm:p-7">
+            <GlassCard key={`cv-card-${dark}`} tint={dark ? 0.5 : 0.62} blur={2.5} className="rounded-3xl p-6 sm:p-7">
               <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/15 text-blue-600 dark:bg-sky-400/20 dark:text-sky-300">
@@ -639,7 +645,7 @@ export function App() {
                   material="tinted"
                   icon={<Download />}
                   className="bg-blue-600 text-white"
-                  onClick={triggerCvDownload}
+                  onClick={downloadCvFile}
                 >
                   {t.hero.ctaCv}
                 </GlassButton>
