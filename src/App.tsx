@@ -36,6 +36,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    const raf = requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
+    return () => cancelAnimationFrame(raf);
   }, [dark]);
 
   useEffect(() => {
@@ -153,7 +157,7 @@ export function App() {
     ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
   return (
-    <div className="min-h-screen bg-[#f3f6fc] text-neutral-900 transition-colors duration-300 dark:bg-[#050811] dark:text-neutral-100">
+    <div className="min-h-screen bg-[#f3f6fc] text-neutral-900 dark:bg-[#050811] dark:text-neutral-100">
       {/* Scroll progress bar */}
       <div
         className="fixed top-0 left-0 z-50 h-[2.5px] bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-500 transition-all duration-100"
@@ -361,6 +365,7 @@ export function App() {
               </p>
 
               <div
+                key={`hero-actions-${dark}`}
                 style={enterDelay(360)}
                 className="animate-hero-enter mt-8 flex flex-wrap items-center justify-center gap-3.5 md:justify-start"
               >
@@ -406,7 +411,7 @@ export function App() {
                       : "linear-gradient(125deg, rgba(14,165,233,0.30), rgba(99,102,241,0.22) 50%, rgba(16,185,129,0.22))",
                   }}
                 />
-                <GlassCard className="rounded-2xl p-5 sm:p-6">
+                <GlassCard key={`stats-card-${dark}`} className="rounded-2xl p-5 sm:p-6">
                   <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
                     {t.hero.stats.map((stat) => (
                       <div key={stat.label}>
@@ -600,7 +605,7 @@ export function App() {
                   : "linear-gradient(120deg, rgba(14,165,233,0.42), rgba(99,102,241,0.30) 50%, rgba(16,185,129,0.28))",
               }}
             />
-            <GlassCard className="rounded-3xl p-6 sm:p-7">
+            <GlassCard key={`cv-card-${dark}`} className="rounded-3xl p-6 sm:p-7">
               <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600/15 text-blue-600 dark:bg-sky-400/20 dark:text-sky-300">
@@ -787,7 +792,7 @@ export function App() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div key={`contact-actions-${dark}`} className="flex flex-wrap items-center gap-3">
               <GlassButton
                 size="md"
                 icon={<Mail />}
