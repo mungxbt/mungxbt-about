@@ -226,11 +226,8 @@ export function App() {
         </div>
       </header>
 
-      {/* HERO SECTION WITH STAGGERED ENTRANCE */}
-      <section
-        id="hero"
-        className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24"
-      >
+      {/* FIRST-FOLD VIEWPORT: HERO + RUNNING TEXT (100dvh CLEAN) */}
+      <div className="relative flex min-h-dvh flex-col justify-between overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -287,7 +284,11 @@ export function App() {
           />
         </svg>
 
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <section
+          id="hero"
+          className="relative flex flex-1 items-center pt-24 pb-8 sm:pt-28 sm:pb-10"
+        >
+          <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
           <div className="mb-8 flex justify-center lg:hidden">
             <div className="no-scrollbar max-w-full touch-pan-x overflow-x-auto p-1.5">
               <GlassTabs
@@ -400,7 +401,7 @@ export function App() {
 
               <div
                 style={enterDelay(450)}
-                className="animate-hero-enter relative mt-10 overflow-hidden rounded-2xl p-[1px]"
+                className="animate-hero-enter relative mt-8 overflow-hidden rounded-2xl p-[1px] lg:mt-9"
               >
                 <div
                   aria-hidden="true"
@@ -431,18 +432,19 @@ export function App() {
         </div>
       </section>
 
-      {/* MARQUEE TICKER */}
-      <div className="overflow-hidden border-y border-black/8 bg-white/75 py-3.5 backdrop-blur-md dark:border-white/10 dark:bg-neutral-900/60">
-        <div className="animate-marquee items-center gap-10">
-          {[...t.marquee, ...t.marquee].map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              className="inline-flex items-center gap-4 text-[11px] font-medium tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
-            >
-              {item}
-              <span className="h-1 w-1 rounded-full bg-blue-500/60" />
-            </span>
-          ))}
+        {/* MARQUEE TICKER */}
+        <div className="relative shrink-0 overflow-hidden border-y border-black/8 bg-white/75 py-3.5 backdrop-blur-md dark:border-white/10 dark:bg-neutral-900/60">
+          <div className="animate-marquee items-center gap-10">
+            {[...t.marquee, ...t.marquee].map((item, idx) => (
+              <span
+                key={`${item}-${idx}`}
+                className="inline-flex items-center gap-4 text-[11px] font-medium tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+              >
+                {item}
+                <span className="h-1 w-1 rounded-full bg-blue-500/60" />
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
