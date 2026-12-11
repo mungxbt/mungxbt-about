@@ -96,7 +96,7 @@ export const portfolioContent: Record<Lang, ContentData> = {
       contact: "Kontak",
     },
     hero: {
-      available: "Open to Work",
+      available: "NEET",
       role: "IT Support & Network Infrastructure Specialist",
       desc: "5+ tahun pengalaman menjaga operasional IT kantor tetap stabil — dari 200+ aset lintas 3 gedung, jaringan Mikrotik & UniFi, VPN antar kantor, monitoring proaktif, sampai support user, CCTV, printer, NAS, dan Accurate. Terbuka untuk role IT Support, IT Infrastructure, Network Support, Helpdesk, dan IT Operations.",
       ctaExp: "Lihat Pengalaman",
@@ -370,7 +370,7 @@ export const portfolioContent: Record<Lang, ContentData> = {
       contact: "Contact",
     },
     hero: {
-      available: "Open to Work",
+      available: "NEET",
       role: "IT Support & Network Infrastructure Specialist",
       desc: "5+ years keeping office IT operations stable — covering 200+ assets across 3 buildings, Mikrotik and UniFi networks, inter-office VPN, proactive monitoring, user support, CCTV, printers, NAS, and Accurate accounting software. Open to IT Support, IT Infrastructure, Network Support, Helpdesk, and IT Operations roles.",
       ctaExp: "View Experience",

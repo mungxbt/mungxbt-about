@@ -337,9 +337,15 @@ export function App() {
                   />
                 </div>
 
-                <div className="absolute right-0 bottom-2 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-3 py-1 text-xs font-medium text-neutral-800 shadow-lg backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/90 dark:text-neutral-100">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                  {t.hero.available}
+                <div
+                  title="Not in Employment, Education, or Training"
+                  className="group absolute right-0 bottom-2 inline-flex cursor-default items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-3 py-1 text-xs font-semibold tracking-wide text-neutral-800 shadow-lg backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/90 dark:text-neutral-100"
+                >
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" />
+                  <span>{t.hero.available}</span>
+                  <span className="pointer-events-none absolute top-full right-0 mt-2 hidden w-max rounded-lg border border-black/10 bg-white/95 px-2.5 py-1 text-[11px] font-normal tracking-normal text-neutral-700 shadow-md backdrop-blur-md group-hover:block dark:border-white/15 dark:bg-neutral-900/95 dark:text-neutral-200">
+                    Not in Employment, Education, or Training
+                  </span>
                 </div>
               </div>
             </div>
